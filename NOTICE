@@ -1,0 +1,5 @@
+THIRD-PARTY NOTICES
+
+This repository contains 359 Lean 4 modules under `MathlibExt/` (deduplicated transitive closure).
+- The research formalization modules authored in `ChironTheCentaur/atlas-lean` and all Palomar challenge/solution/audit files are original work by Skyler Niedzielski (Copyright 2026), licensed under the Apache License, Version 2.0 (see `LICENSE`).
+- Supporting base modules are derived verbatim from upstream `facebookresearch/atlas-lean` (Copyright 2026 Meta Platforms, Inc. and affiliates / ATLAS Formalization Project), licensed under the Apache License, Version 2.0 (see `LICENSE.atlas`).

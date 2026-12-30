@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Curved 2D and 3D Non-Abelian and Magnetic Scattering / X-Ray Rigidity Suite
+  description: 'Standalone, self-contained 359-module Lean 4 (v4.36.0) + Mathlib formalization unifying
+    four interlocking pillars of curved non-Abelian and magnetic geometric inverse problems (19 audited
+    comparator theorems including non-commuting so(3), unitary SU(2), cyclotron, negative-curvature, and
+    strictly positive magnetic-curvature witnesses): (1) curved 2D and 3D nonlinear non-Abelian scattering
+    rigidity under both negative curvature (K < 0) and positive curvature (K_g <= kappa, T^2 (M_eff^2
+    + kappa) < 1) with zero assumed transport solution U or Poincare constant C_P, plus automatic O(m)
+    preservation for so(m) connections (Paternain-Salo-Uhlmann 2012, Paternain-Salo-Uhlmann-Zhou 2019);
+    (2) smooth curved 2D matrix-Pestov and 3D slice-glued non-Abelian X-ray gauge equivalence, plus global
+    real-analytic non-Abelian X-ray gauge equivalence in arbitrary dimension d >= 2 (Novikov 2002, PSU
+    2012, PSUZ 2019); (3) curved 2D and 3D positive-magnetic-curvature (K_mag <= kappa, kappa T^2 < 1)
+    magnetic X-ray solenoidal injectivity and Mane boundary-action deformation rigidity without assumed
+    transport solutions; and (4) curved 2D/3D magnetic Hamiltonian Lorentz flow, exact boundary-action
+    gauge invariance, and magnetic Pestov L^2 stability and solenoidal injectivity (Dairbekov-Paternain-Stefanov-Uhlmann
+    2007).'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53C65
+  - 35R30
+  - 53C22
+  - 37J39
+sources:
+- title: The attenuated ray transform for connections and Higgs fields
+  authors:
+  - Gabriel P. Paternain
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Geometric and Functional Analysis 22 (2012), no. 5, 1460-1489; doi:10.1007/s00039-012-0183-6
+  relationship: adapts
+  author_endorsement: n/a
+  note: Extends the 2D Pestov identity for connections and Higgs fields past the K_g <= 0 barrier to K_g
+    <= kappa with T^2 * (M_eff^2 + kappa) < 1, closing the full end-to-end nonlinear scattering problem
+    directly from parallel-transport scattering data via curved Liouville invariance and coupled ODE flow
+    passage.
+- title: The geodesic X-ray transform with matrix weights
+  authors:
+  - Gabriel P. Paternain
+  - Mikko Salo
+  - Gunther Uhlmann
+  - Hanming Zhou
+  type: paper
+  location: American Journal of Mathematics 141 (2019), no. 6, 1707-1750; doi:10.1353/ajm.2019.0044
+  relationship: adapts
+  author_endorsement: n/a
+  note: Establishes 3D cube global boundary-fixing GL(m, R) gauge equivalence for both strictly positive-curvature
+    (K_g > 0) and negative-curvature (K_g < 0) slice foliations with automatic O(m) preservation for so(m)
+    connections and a concrete strictly positive-curvature so(3) witness.
+- title: The boundary rigidity problem in the presence of a magnetic field
+  authors:
+  - Nurlan S. Dairbekov
+  - Gabriel P. Paternain
+  - Plamen Stefanov
+  - Gunther Uhlmann
+  type: paper
+  location: Advances in Mathematics 216 (2007), no. 2, 535-609; doi:10.1016/j.aim.2007.05.014
+  relationship: adapts
+  author_endorsement: n/a
+  note: Proves end-to-end 2D and 3D magnetic X-ray solenoidal injectivity and Mane magnetic boundary-action
+    deformation rigidity in the strictly positive magnetic curvature regime K_mag <= kappa with kappa
+    * T^2 < 1, discharging both the transport-solution and Poincare-constant hypotheses via exact magnetic
+    Liouville volume preservation and exhibiting a concrete strictly positive magnetic curvature witness
+    (K_mag(0, 0, pi/2) = +3/1250 > 0).
+- title: On determination of a gauge field on R^d from its non-abelian Radon transform along oriented
+    straight lines
+  authors:
+  - Roman G. Novikov
+  type: paper
+  location: Journal of the Institute of Mathematics of Jussieu 1 (2002), no. 4, 559-629; doi:10.1017/S1474748002000166
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts non-abelian Radon/X-ray boundary-jet determination to global real-analytic gauge equivalence
+    in any dimension d >= 2 for general Banach algebras R without smallness restrictions, using normal-gauge
+    pullbacks and all-order normal jet vanishing.
+completeness:
+  scope: complete
+  note: All 19 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide,
+    and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Consolidated 359-module Lean 4 formalization suite combining 4 verified geometric
+      inverse-problems developments with 19 Palomar comparator theorems and explicit non-vacuity/shear/gauge
+      witnesses.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes relative to the cited
+    literature: (1) Quantitative positive-curvature non-Abelian and magnetic rigidity theorems replace
+    abstract simplicity / assumed transport solutions with explicit smallness bounds T^2 * (M_eff^2 +
+    kappa) < 1 and kappa * T^2 < 1 on isothermal squares [-L/2, L/2]^2 and cubes [-L/2, L/2]^3 (3D cube
+    results proceed via 2D planar slice gluing); (2) Smooth Pestov theorems in NonAbelianXRay and MagneticXRay
+    take explicit C^3 Pestov-admissible transport solutions under K <= 0 / K_mag <= kappa without restricting
+    non-Abelian matrices to skew-Hermitian/unitary algebras, while global real-analytic non-Abelian gauge
+    equivalence holds in any dimension d >= 2; (3) Magnetic Hamiltonian flows and boundary action functionals
+    are formalized directly in Euclidean coordinates via Mathlib ODE derivatives (HasDerivAt). This suite
+    is a formalization and quantitative adaptation of published geometric inverse-problems results, not
+    a claim of new mathematics.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 via GitHub Actions and Palomar Mechanical
+    Preflight (enable_nanoda: true), with zero sorry, zero native_decide, and strictly standard axioms.'
+alignment:
+  namespace: NonAbelianAndMagneticRigidity3DSuiteChallenge
+  statements:
+  - source: Zero-hypothesis 2D positive-curvature non-Abelian scattering rigidity (K_g <= kappa, T^2*(M_eff^2
+      + kappa) < 1)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.CurvedNonAbelian.naScattering_posCurv_2d_zero_hyp
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianPositiveCurvScatteringRigidity3D.naScattering_posCurv_2D_gaugeEquiv_zeroHyp.
+  - source: Zero-hypothesis 3D cube positive-curvature non-Abelian scattering rigidity (K_g <= kappa,
+      T^2*(M_eff^2 + kappa) < 1)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.CurvedNonAbelian.naScattering_posCurv_3d_cube_zero_hyp
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianPositiveCurvScatteringRigidity3D.naScattering_posCurv_3D_cube_gaugeEquiv_zeroHyp.
+  - source: Zero-hypothesis curved 3D cube non-Abelian scattering rigidity on hypConfFactor eps (K < 0)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.CurvedNonAbelian.naScattering_curved_3d_cube_zero_hyp
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianCurvedScatteringRigidity3D.naScattering_curved_3D_cube_gaugeEquiv_zeroHyp.
+  - source: Automatic O(m) orthogonal-group preservation for so(m) connections on the 3D cube
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.CurvedNonAbelian.naScattering_orthogonal_preservation_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonAbelianCurvedScatteringRigidity3D.naScattering_orthogonal_preservation_3D.
+  - source: Concrete strictly positive-curvature bump metric (K_g(0, 0) > 1/100) + non-commuting so(3)
+      3D witness
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.CurvedNonAbelian.concrete_posCurv_nonabelian_so3_witness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Combines concrete_posCurv_nonabelian_scattering_witness_3D with posBumpConfFactor_satisfies_flow_hypotheses.
+  - source: 2D positive-magnetic-curvature X-ray solenoidal injectivity (K_mag <= kappa, kappa * T^2 <
+      1)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticLensAction.magnetic_xray_injective_positive_curv_2d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges via odeFlowEps and isBoundedContDiff_bounds to MagneticLensRigidity3D.magnetic_xray_injective_positive_curv_2D.
+  - source: 2D positive-magnetic-curvature boundary-action deformation rigidity (K_mag <= kappa, kappa
+      * T^2 < 1)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticLensAction.mag_boundary_action_deformation_rigidity_positive_curv_2d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to MagneticLensRigidity3D.magBoundaryAction_deformation_rigidity_positive_curv_2D.
+  - source: 3D cube positive-magnetic-curvature X-ray solenoidal injectivity via 2D slice gluing
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticLensAction.magnetic_xray_injective_positive_curv_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to MagneticLensRigidity3D.magnetic_xray_injective_positive_curv_3D.
+  - source: 3D cube positive-magnetic-curvature boundary-action deformation rigidity via 2D slice gluing
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticLensAction.mag_boundary_action_deformation_rigidity_positive_curv_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to MagneticLensRigidity3D.magBoundaryAction_deformation_rigidity_positive_curv_3D.
+  - source: Concrete strictly positive magnetic curvature witness (K_mag(0, 0, pi/2) = +3/1250 > 0)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticLensAction.concrete_positive_magnetic_curvature_witness
+    module: Palomar.Solution
+    status: proved
+    note: Bridges from MagneticLensRigidity3D.concrete_positive_mag_curv_witness.
+  - source: Smooth curved 2D non-Abelian X-ray gauge equivalence via matrix Pestov identity
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.NonAbelianXRay.nonabelian_smooth_curved_2d_gauge_equiv
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianSmoothPestov3D.naSmooth_curved_2D_gaugeEquiv.
+  - source: Global 3D smooth cube non-Abelian X-ray gauge equivalence via 2D slice gluing
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.NonAbelianXRay.nonabelian_smooth_3d_cube_gauge_equiv
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianSmoothPestov3D.naSmooth_3D_cube_gaugeEquiv.
+  - source: Global real-analytic non-Abelian X-ray gauge equivalence in dimension d >= 2
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.NonAbelianXRay.nonabelian_global_analytic_gauge_equiv_nd
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianGlobalAnalytic3D.naFlatTransport_globalAnalytic_gaugeEquiv.
+  - source: Concrete non-commuting SU(2) unitary transport and scattering-data gauge-invariance witness
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.NonAbelianXRay.nonabelian_su2_unitary_scattering_witness
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianXRay3D.nonAbelian_su2_witness via twoSidedLinearODE_eq_zero_univ.
+  - source: Curved magnetic Hamiltonian Lorentz force equation and exact boundary-action gauge invariance
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticXRay.magnetic_lorentz_flow_and_action_gauge_invariance
+    module: Palomar.Solution
+    status: proved
+    note: Combines MagneticXRayRigidity3D.magFlow_kineticMomentum_hasDerivAt and magBoundaryAction_pullback_gauge_invariance.
+  - source: Curved 2D magnetic X-ray quantitative L^2 stability (DPSU 2007)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticXRay.magnetic_xray_stability_2d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates directly to MagneticXRayRigidity3D.magnetic_xray_stability_2D.
+  - source: Curved 2D magnetic X-ray solenoidal injectivity (DPSU 2007)
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticXRay.magnetic_xray_solenoidal_injective_2d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates directly to MagneticXRayRigidity3D.magnetic_xray_solenoidal_injective_2D.
+  - source: Curved 3D cube magnetic X-ray solenoidal injectivity via 2D slice gluing
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticXRay.magnetic_xray_solenoidal_injective_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates directly to MagneticXRayRigidity3D.magnetic_xray_solenoidal_injective_3D.
+  - source: Concrete 3D cyclotron orbit gauge witness and negative 2D magnetic curvature witness
+    lean: NonAbelianAndMagneticRigidity3DSuiteChallenge.MagneticXRay.magnetic_cyclotron_and_neg_curvature_witnesses
+    module: Palomar.Solution
+    status: proved
+    note: Combines MagneticXRayRigidity3D.magFlow_flatCyclotronA and negMagCurv_witness_2D.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); 359 self-contained MathlibExt modules
+  with zero external MathlibExt dependencies.
+related_formalizations: []

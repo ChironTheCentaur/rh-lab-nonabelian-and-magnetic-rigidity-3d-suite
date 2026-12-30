@@ -1,0 +1,21 @@
+{
+  "title": "Curved 2D and 3D Non-Abelian and Magnetic Scattering / X-Ray Rigidity Suite in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "non-Abelian X-ray transform",
+    "scattering rigidity",
+    "magnetic X-ray transform",
+    "Pestov identity",
+    "boundary action rigidity",
+    "Riemannian geometry",
+    "inverse problems"
+  ]
+}
